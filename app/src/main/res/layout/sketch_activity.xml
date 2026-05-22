@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    画板Activity布局
+    顶部导航栏 + 全屏SketchView + 底部工具面板
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- 顶部导航栏 -->
+    <LinearLayout
+        android:id="@+id/sketch_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#F5F5F5"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <ImageView
+            android:id="@+id/btn_sketch_back"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ic_sketch_back"
+            android:contentDescription="@string/sketch_back"
+            android:scaleType="centerInside"
+            android:padding="4dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/sketch_title"
+            android:textSize="18sp"
+            android:textColor="#333333"
+            android:gravity="center" />
+
+        <ImageView
+            android:id="@+id/btn_sketch_save"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/ic_sketch_save"
+            android:contentDescription="@string/sketch_save"
+            android:scaleType="centerInside"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <!-- 画布区域 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <net.micode.notes.ui.SketchView
+            android:id="@+id/sketch_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#FFFFFF" />
+    </FrameLayout>
+
+    <!-- 底部工具面板 -->
+    <LinearLayout
+        android:id="@+id/sketch_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#F5F5F5"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp">
+
+        <!-- 画笔 -->
+        <ImageView
+            android:id="@+id/btn_tool_pen"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_pen"
+            android:contentDescription="@string/sketch_pen"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 荧光笔 -->
+        <ImageView
+            android:id="@+id/btn_tool_highlighter"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_highlighter"
+            android:contentDescription="@string/sketch_highlighter"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 橡皮擦 -->
+        <ImageView
+            android:id="@+id/btn_tool_eraser"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_eraser"
+            android:contentDescription="@string/sketch_eraser"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 分隔线 -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#CCCCCC"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp" />
+
+        <!-- 颜色选择 -->
+        <ImageView
+            android:id="@+id/btn_color_picker"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_color"
+            android:contentDescription="@string/sketch_color"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 笔触粗细 -->
+        <ImageView
+            android:id="@+id/btn_stroke_size"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_stroke_medium"
+            android:contentDescription="@string/sketch_stroke_size"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 分隔线 -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#CCCCCC"
+            android:layout_marginLeft="4dp"
+            android:layout_marginRight="4dp" />
+
+        <!-- 撤销 -->
+        <ImageView
+            android:id="@+id/btn_undo"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_undo"
+            android:contentDescription="@string/sketch_undo"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 重做 -->
+        <ImageView
+            android:id="@+id/btn_redo"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_redo"
+            android:contentDescription="@string/sketch_redo"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+
+        <!-- 清空 -->
+        <ImageView
+            android:id="@+id/btn_clear"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_sketch_clear"
+            android:contentDescription="@string/sketch_clear"
+            android:scaleType="centerInside"
+            android:padding="6dp"
+            android:background="@drawable/sketch_tool_bg" />
+    </LinearLayout>
+
+    <!-- 笔触大小调节面板（默认隐藏） -->
+    <LinearLayout
+        android:id="@+id/size_panel"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#EEEEEE"
+        android:visibility="gone"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp">
+
+        <TextView
+            android:id="@+id/tv_size_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="画笔"
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:layout_marginRight="8dp" />
+
+        <SeekBar
+            android:id="@+id/seekbar_size"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="100" />
+
+        <TextView
+            android:id="@+id/tv_size_value"
+            android:layout_width="40dp"
+            android:layout_height="wrap_content"
+            android:text="8"
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:gravity="right"
+            android:layout_marginLeft="8dp" />
+    </LinearLayout>
+
+    <!-- 颜色选择面板（默认隐藏） -->
+    <LinearLayout
+        android:id="@+id/color_panel"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#EEEEEE"
+        android:visibility="gone"
+        android:padding="4dp">
+
+        <View
+            android:id="@+id/color_black"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_black" />
+
+        <View
+            android:id="@+id/color_red"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_red" />
+
+        <View
+            android:id="@+id/color_orange"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_orange" />
+
+        <View
+            android:id="@+id/color_green"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_green" />
+
+        <View
+            android:id="@+id/color_blue"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_blue" />
+
+        <View
+            android:id="@+id/color_purple"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/sketch_color_circle_purple" />
+    </LinearLayout>
+</LinearLayout>
